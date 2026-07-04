@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aplikasi bermain sambil berhitung benda 1 sampai 10 untuk anak kelas 1 SD.">
+  <title>Ayo Bermain Sambil Berhitung</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-label="Pembuka aplikasi">
+      <div class="hero-copy">
+        <p class="eyebrow">Kelas 1 SD • Berhitung 1-10</p>
+        <h1>Ayo Bermain Sambil Berhitung</h1>
+        <p class="lead">Hitung benda yang muncul, pilih angka yang benar, lalu kumpulkan bintang belajar.</p>
+        <div class="hero-actions">
+          <a class="pill-link" href="#game">Mulai Bermain</a>
+          <a class="pill-link secondary" href="#generator">Buat Soal</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="student">
+          <div class="head"></div>
+          <div class="hair"></div>
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="mouth"></div>
+          <div class="body"></div>
+          <div class="tie"></div>
+          <div class="arm left"></div>
+          <div class="arm right"></div>
+          <div class="shorts"></div>
+          <div class="leg left"></div>
+          <div class="leg right"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-layout" id="game" aria-label="Game berhitung benda">
+      <div class="card play-card">
+        <div class="card-top">
+          <div>
+            <p class="section-kicker">Mode Bermain</p>
+            <h2 id="questionText">Berapa jumlah apel?</h2>
+          </div>
+          <div class="score-box">
+            <span>Skor</span>
+            <strong id="scoreText">0</strong>
+          </div>
+        </div>
+
+        <div class="object-board" id="objectBoard" aria-label="Benda yang harus dihitung"></div>
+
+        <div class="number-pad" id="answerButtons" aria-label="Pilihan angka 1 sampai 10"></div>
+      </div>
+
+      <aside class="card side-card">
+        <div class="feedback" id="messageBox" aria-live="polite">Hitung bendanya, lalu pilih angka yang sesuai.</div>
+
+        <div>
+          <h3>Pilih Benda</h3>
+          <div class="choice-grid" id="objectChoices"></div>
+        </div>
+
+        <div>
+          <h3>Bintang Belajar</h3>
+          <div class="stars" id="stars" aria-label="Bintang latihan"></div>
+        </div>
+
+        <div class="button-row">
+          <button class="main-button" id="newQuestionBtn" type="button">Soal Baru</button>
+          <button class="main-button purple" id="resetBtn" type="button">Ulangi</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="card generator-card" id="generator" aria-label="Generator soal berhitung">
+      <div class="generator-head">
+        <div>
+          <p class="section-kicker">Generator LKPD</p>
+          <h2>Buat Soal Berhitung Benda</h2>
+          <p>Atur jumlah soal, jenis benda, dan batas angka. Hasilnya bisa dicetak untuk latihan di kelas.</p>
+        </div>
+        <div class="button-row compact">
+          <button class="main-button" id="generateWorksheetBtn" type="button">Generate</button>
+          <button class="main-button orange" id="printWorksheetBtn" type="button">Cetak</button>
+        </div>
+      </div>
+
+      <div class="generator-controls">
+        <label>
+          Judul LKPD
+          <input id="worksheetTitle" type="text" value="Ayo Berlatih Berhitung">
+        </label>
+
+        <label>
+          Jumlah Soal
+          <select id="questionTotal">
+            <option value="5">5 soal</option>
+            <option value="10" selected>10 soal</option>
+            <option value="15">15 soal</option>
+            <option value="20">20 soal</option>
+          </select>
+        </label>
+
+        <label>
+          Angka Maksimal
+          <select id="maxNumber">
+            <option value="5">1 sampai 5</option>
+            <option value="10" selected>1 sampai 10</option>
+          </select>
+        </label>
+
+        <label>
+          Benda
+          <select id="worksheetObject">
+            <option value="random" selected>Acak</option>
+            <option value="apple">Apel</option>
+            <option value="ball">Bola</option>
+            <option value="star">Bintang</option>
+            <option value="pencil">Pensil</option>
+            <option value="fish">Ikan</option>
+            <option value="flower">Bunga</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="worksheet" id="worksheetPreview">
+        <div class="worksheet-title">
+          <h2>Ayo Berlatih Berhitung</h2>
+          <p>Hitung jumlah benda, lalu tuliskan angkanya.</p>
+        </div>
+        <div class="worksheet-list" id="worksheetList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
